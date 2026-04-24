@@ -1,0 +1,27 @@
+# IDE and Editor files
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# Configuration files with sensitive data
+config.php
+
+# Temporary files
+*.log
+*.cache
+*.tmp
+
+# Uploaded files
+library/admin/bookimg/*
+!library/admin/bookimg/.gitkeep
+library/bookimg/*
+!library/bookimg/.gitkeep
+
+# Dependency directories
+vendor/
+node_modules/
