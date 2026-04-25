@@ -1,0 +1,171 @@
+openapi: 3.0.3
+info:
+  title: Library Management Integration API
+  version: 1.0.0
+  description: API used by the Student Management System desktop app to sync students and library circulation records.
+servers:
+  - url: http://localhost/Library-Management-System-master/library/api/index.php
+paths:
+  /students/{studentId}:
+    get:
+      summary: Get one library student by StudentId
+      parameters:
+        - name: studentId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Student found
+        '404':
+          description: Student not found
+  /students/sync:
+    post:
+      summary: Create or update a library student from the Student Management System
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentSyncRequest'
+      responses:
+        '200':
+          description: Student updated
+        '201':
+          description: Student created
+        '400':
+          description: Invalid payload
+  /books:
+    get:
+      summary: List books available in the Library Management System
+      responses:
+        '200':
+          description: List of books
+  /issues:
+    post:
+      summary: Issue a book to a student by numeric book id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookIssueRequest'
+      responses:
+        '201':
+          description: Book issued
+        '400':
+          description: Book already issued or invalid payload
+        '404':
+          description: Student or book not found
+  /issues/by-book-name:
+    post:
+      summary: Issue a book to a student by exact book name
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookIssueByNameRequest'
+      responses:
+        '201':
+          description: Book issued
+        '400':
+          description: Book already issued or invalid payload
+        '404':
+          description: Student or book not found
+  /returns:
+    post:
+      summary: Return a book by numeric book id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookReturnRequest'
+      responses:
+        '200':
+          description: Book returned
+        '404':
+          description: Active issue record not found
+  /returns/by-book-name:
+    post:
+      summary: Return a book by exact book name
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookReturnByNameRequest'
+      responses:
+        '200':
+          description: Book returned
+        '404':
+          description: Active issue record or book not found
+components:
+  schemas:
+    StudentSyncRequest:
+      type: object
+      required: [studentId, fullName]
+      properties:
+        studentId:
+          type: string
+          example: SID012
+        fullName:
+          type: string
+          example: John Doe
+        email:
+          type: string
+          example: john@example.com
+        mobile:
+          type: string
+          example: '09171234567'
+        password:
+          type: string
+          default: '123456'
+    BookIssueRequest:
+      type: object
+      required: [bookId, studentId]
+      properties:
+        bookId:
+          type: integer
+          example: 10
+        studentId:
+          type: string
+          example: SID012
+    BookIssueByNameRequest:
+      type: object
+      required: [bookName, studentId]
+      properties:
+        bookName:
+          type: string
+          example: C++: The Complete Reference, 4th Edition
+        studentId:
+          type: string
+          example: SID012
+    BookReturnRequest:
+      type: object
+      required: [bookId, studentId]
+      properties:
+        bookId:
+          type: integer
+          example: 10
+        studentId:
+          type: string
+          example: SID012
+        fine:
+          type: number
+          example: 0
+    BookReturnByNameRequest:
+      type: object
+      required: [bookName, studentId]
+      properties:
+        bookName:
+          type: string
+          example: C++: The Complete Reference, 4th Edition
+        studentId:
+          type: string
+          example: SID012
+        fine:
+          type: number
+          example: 0
