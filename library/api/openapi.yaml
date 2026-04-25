@@ -74,6 +74,36 @@ paths:
           description: Book already issued or invalid payload
         '404':
           description: Student or book not found
+  /issued-books:
+    get:
+      summary: Get all currently issued books
+      tags:
+        - Issues
+      responses:
+        '200':
+          description: List of issued books
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    BookId:
+                      type: integer
+                    StudentID:
+                      type: string
+                    IssuesDate:
+                      type: string
+                      format: date-time
+                    RetrunStatus:
+                      type: integer
+                    student_name:
+                      type: string
+                    book_name:
+                      type: string
   /returns:
     post:
       summary: Return a book by numeric book id
@@ -169,3 +199,5 @@ components:
         fine:
           type: number
           example: 0
+
+

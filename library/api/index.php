@@ -208,4 +208,28 @@ if ($method === "POST" && $resource === "returns") {
     returnBookFromStudent((int)$bookId, $studentId, (int)$fine);
 }
 
+if ($method === "GET" && $resource === "issued-books") {
+    global $dbh;
+
+    $sql = "SELECT 
+            ib.id,
+            ib.BookId,
+            ib.StudentID,
+            ib.IssuesDate,
+            ib.RetrunStatus,
+            s.FullName AS student_name,
+            b.BookName AS book_name,
+            b.ISBNNumber AS isbn
+        FROM tblissuedbookdetails ib
+        JOIN tblstudents s ON s.StudentId = ib.StudentID
+        JOIN tblbooks b ON b.id = ib.BookId
+        WHERE ib.RetrunStatus = 0 OR ib.RetrunStatus IS NULL
+        ORDER BY ib.IssuesDate DESC";
+
+    $query = $dbh->prepare($sql);
+    $query->execute();
+
+    jsonResponse($query->fetchAll(PDO::FETCH_ASSOC));
+}
+
 jsonResponse(["message" => "Endpoint not found"], 404);
